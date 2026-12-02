@@ -314,11 +314,11 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     env:
-      LOG_REPO: zitzhen/ZSS-build-History
+      LOG_REPO: zitzhen/KSS-build-History
       SOURCE_REPO: ${{ github.repository }}
       APT_REPO_URL: ${{ vars.APT_REPO_URL || 'https://apt.kzhento.zitzhen.cn' }}
-      APP_ID: '6025852'
-      APP_INSTALLATION_ID: '188263074'
+      APP_ID: '6027139'
+      APP_INSTALLATION_ID: '188292941'
     steps:
       - name: Check out repository
         uses: actions/checkout@v4

@@ -35,7 +35,7 @@ printf 'run b\n' >"$tmp/logs2/zitzhen-calamares.log"
 ./scripts/stage-log-repo.sh "$tmp/logrepo" "$tmp/logs2" 2026-12-02-47000000000 >/dev/null 2>&1
 
 SOURCE_REPO=zitzhen/kzhento-Software-Source APT_REPO_URL=https://apt.kzhento.zitzhen.cn \
-  ./scripts/render-log-readme.sh "$tmp/logrepo" zitzhen/ZSS-build-History >/dev/null 2>&1
+  ./scripts/render-log-readme.sh "$tmp/logrepo" zitzhen/KSS-build-History >/dev/null 2>&1
 grep -q '2026-12-02-47000000000' "$tmp/logrepo/README.md" || fail "the README lost the newer run"
 grep -q '2026-12-01-46640252167' "$tmp/logrepo/README.md" || fail "the README lost the older run"
 grep -q 'zitzhen/kzhento-Software-Source' "$tmp/logrepo/README.md" \
@@ -213,11 +213,11 @@ test "$(grep -c 'uploads.github.com' "$CURL_CALLS")" -eq 2 \
   || fail "a logs-only release must upload exactly the logs"
 
 # --- the token script must fail closed ------------------------------------
-env -u APP_KEY ./scripts/github-app-token.sh 6025852 188263074 2>/dev/null \
+env -u APP_KEY ./scripts/github-app-token.sh 6027139 188292941 2>/dev/null \
   && fail "a missing APP_KEY must fail instead of emitting an empty token"
-APP_KEY=x ./scripts/github-app-token.sh not-a-number 188263074 2>/dev/null \
+APP_KEY=x ./scripts/github-app-token.sh not-a-number 188292941 2>/dev/null \
   && fail "a non-numeric app id must be rejected"
-APP_KEY=x ./scripts/github-app-token.sh 6025852 not-a-number 2>/dev/null \
+APP_KEY=x ./scripts/github-app-token.sh 6027139 not-a-number 2>/dev/null \
   && fail "a non-numeric installation id must be rejected"
 
 echo "PASS: the log repository mirror and its releases behave as expected"

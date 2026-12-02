@@ -72,7 +72,7 @@ https://apt.kzhento.zitzhen.cn/log/2026-12-01-46640252167/zitzhen-patchsplit.log
 ### Mirror in the log repository
 
 Every publish also mirrors the same logs into
-[zitzhen/ZSS-build-History](https://github.com/zitzhen/ZSS-build-History), which
+[zitzhen/KSS-build-History](https://github.com/zitzhen/KSS-build-History), which
 uses the same `<date>-<run-id>/<owner>-<repo>.log` layout:
 
 - The README there is regenerated on every publish and carries an index of all
@@ -171,7 +171,7 @@ Add the following secrets and variables under **Settings -> Secrets and variable
 | `R2_BUCKET` | Name of the bucket serving the KzhenTo apt repository. |
 | `APT_GPG_PRIVATE_KEY` | ASCII-armored private key used to sign the indexes, with fingerprint `36A6C7EDED83B296BBBC34F874F53477AD7D8AE5`; export it with `gpg --armor --export-secret-keys 36A6C7EDED83B296BBBC34F874F53477AD7D8AE5`. |
 | `APT_GPG_PASSPHRASE` | Passphrase for the private key; leave empty if the key has no passphrase. |
-| `APP_KEY` | Private key of the GitHub App (`6025852`, installation `188263074`) used to push the build logs into `zitzhen/ZSS-build-History` and publish its releases. |
+| `APP_KEY` | Private key of the GitHub App (`6027139`, installation `188292941`) used to push the build logs into `zitzhen/KSS-build-History` and publish its releases. |
 
 ### Variables
 

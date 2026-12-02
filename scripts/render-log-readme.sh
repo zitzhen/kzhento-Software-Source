@@ -8,7 +8,7 @@ set -euo pipefail
 
 if [[ $# -ne 2 ]]; then
   echo "Usage: render-log-readme.sh <log-repo-root> <repository-slug>" >&2
-  echo "  repository-slug  e.g. zitzhen/ZSS-build-History" >&2
+  echo "  repository-slug  e.g. zitzhen/KSS-build-History" >&2
   exit 1
 fi
 

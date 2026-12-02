@@ -154,7 +154,7 @@ The whole log layout has its own test suite:
 ./scripts/test-build-logs.sh
 ```
 
-The same logs are mirrored into `zitzhen/ZSS-build-History` by the
+The same logs are mirrored into `zitzhen/KSS-build-History` by the
 `publish-log-repo` job: `scripts/stage-log-repo.sh` adds the run directory,
 `scripts/render-log-readme.sh` rebuilds that repository's README index, and
 `scripts/publish-log-release.sh` publishes a release named after the run with the
