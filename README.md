@@ -87,7 +87,7 @@ uses the same `<date>-<run-id>/<owner>-<repo>.log` layout:
 - Only the packages built by the run itself are attached, matching how the logs
   are archived. A run whose builds all failed still produces a release, just
   with logs and no `.deb`.
-- Commits are made on `main` as `kzhento-software-source[bot]`.
+- Commits are made on `main` as `kss-software[bot]`.
 - Authentication uses a GitHub App installation token minted by
   `scripts/github-app-token.sh` from the `APP_KEY` secret, so no long-lived
   personal token is involved. The job runs alongside the R2 publication, so a

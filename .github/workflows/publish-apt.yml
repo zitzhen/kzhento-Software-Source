@@ -322,8 +322,11 @@ jobs:
       # Committer identity for the log-repository commits. The push itself is
       # authenticated by the App installation token, so this only labels the
       # commit; keep it in step with the App's bot user if the App is renamed.
-      LOG_REPO_BOT_NAME: 'kzhento-software-source[bot]'
-      LOG_REPO_BOT_EMAIL: '6027139+kzhento-software-source[bot]@users.noreply.github.com'
+      # 364032381 is the bot account's user id (kzhento App 6027139's bot), not
+      # the App id: GitHub attributes a commit by the numeric prefix of this
+      # address, so a wrong id leaves the commit unattributed.
+      LOG_REPO_BOT_NAME: 'kss-software[bot]'
+      LOG_REPO_BOT_EMAIL: '364032381+kss-software[bot]@users.noreply.github.com'
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
