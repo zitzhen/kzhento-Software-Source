@@ -159,7 +159,8 @@ The same logs are mirrored into `zitzhen/KSS-build-History` by the
 `scripts/render-log-readme.sh` rebuilds that repository's README index, and
 `scripts/publish-log-release.sh` publishes a release named after the run with the
 log files and the run's `.deb` packages as assets. Commits are attributed to
-`zss-software[bot]` and pushed straight to `main`.
+`kzhento-software-source[bot]` (the `LOG_REPO_BOT_NAME` and
+`LOG_REPO_BOT_EMAIL` values in the job) and pushed straight to `main`.
 
 The packages are release assets only and are never committed to the log
 repository: `publish-log-release.sh` takes the downloaded `package-*` artifacts

@@ -319,6 +319,11 @@ jobs:
       APT_REPO_URL: ${{ vars.APT_REPO_URL || 'https://apt.kzhento.zitzhen.cn' }}
       APP_ID: '6027139'
       APP_INSTALLATION_ID: '188292941'
+      # Committer identity for the log-repository commits. The push itself is
+      # authenticated by the App installation token, so this only labels the
+      # commit; keep it in step with the App's bot user if the App is renamed.
+      LOG_REPO_BOT_NAME: 'kzhento-software-source[bot]'
+      LOG_REPO_BOT_EMAIL: '6027139+kzhento-software-source[bot]@users.noreply.github.com'
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -406,8 +411,8 @@ jobs:
           TOKEN: ${{ steps.token.outputs.token }}
         run: |
           cd "$RUNNER_TEMP/logrepo"
-          git config user.name 'zss-software[bot]'
-          git config user.email '363997165+zss-software[bot]@users.noreply.github.com'
+          git config user.name "$LOG_REPO_BOT_NAME"
+          git config user.email "$LOG_REPO_BOT_EMAIL"
 
           git add -A
           if git diff --cached --quiet; then
