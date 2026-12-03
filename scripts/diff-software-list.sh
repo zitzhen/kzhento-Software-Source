@@ -39,8 +39,11 @@ python3 - "$base_json" "$head_json" <<'PY'
 import json
 import sys
 
-base = {item["url"] for item in json.loads(sys.argv[1])}
+# Compare (url, ref) pairs, not just URLs: an entry whose pin was changed from
+# #tag=v1.0.0 to #tag=v2.0.0 is a new thing to build and must be checked, even
+# though the URL itself is unchanged.
+base = {(item["url"], item.get("ref", "")) for item in json.loads(sys.argv[1])}
 head = json.loads(sys.argv[2])
-added = [item for item in head if item["url"] not in base]
+added = [item for item in head if (item["url"], item.get("ref", "")) not in base]
 print(json.dumps(added, separators=(",", ":")))
 PY
