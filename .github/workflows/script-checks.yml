@@ -30,7 +30,9 @@ jobs:
       - name: Install the tools the workflow checks need
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq dpkg-dev
+          # apt-utils provides apt-ftparchive, which test-release-metadata.sh
+          # uses to read the generated Release back the way the publish does.
+          sudo apt-get install -y -qq dpkg-dev apt-utils
           python3 -m pip install --quiet pyyaml
 
       - name: Check shell syntax
@@ -150,6 +152,14 @@ jobs:
         # must stop the run, and a filtered publish must still index the packages
         # it did not rebuild.
         run: ./scripts/test-repository-filter.sh
+
+      - name: Test the generated Release metadata
+        # The fork inherited the upstream `Origin` and `Label` and published them
+        # for months, so no test failed while `apt policy` named the wrong
+        # source. The fields are also a client-visible contract: apt refuses to
+        # update a repository whose Origin or Label changed without
+        # --allow-releaseinfo-change.
+        run: ./scripts/test-release-metadata.sh
 
       - name: Test upstream ref pinning
         # A manifest entry may pin a tag or ask for the newest stable tag. The

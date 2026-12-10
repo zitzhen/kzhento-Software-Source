@@ -16,6 +16,23 @@ component="main"
 arch="amd64"
 dists_dir="$publish_root/dists/$suite"
 
+# Identity of the published repository. `apt policy` reports all three as
+# o=<Origin>, l=<Label> and the Description of the source table, so they are how
+# a user tells this repository apart from another one in the sources list, and
+# they must be defined in exactly one place.
+#
+# They are also a contract with every client that already has the repository in
+# its sources: apt caches them next to the downloaded lists and refuses to update
+# a repository whose Origin or Label changed, even though the signature is still
+# valid (exit code 100), until the user runs
+# `apt update --allow-releaseinfo-change` once. Renaming either of them is
+# therefore a migration that needs a release note. Description is never compared
+# by apt and may be reworded freely, but it is derived from the label so the
+# published metadata never mixes two names.
+repo_origin="KzhenTo"
+repo_label="kzhento-Software-Source"
+repo_description="$repo_label packages"
+
 if [[ ! -d "$artifacts_dir" ]]; then
   echo "Error: artifacts directory not found: $artifacts_dir" >&2
   exit 1
@@ -65,13 +82,13 @@ echo "Generating Release metadata" >&2
 (
   cd "$publish_root"
   apt-ftparchive \
-    -o "APT::FTPArchive::Release::Origin=ZIT Studio" \
-    -o "APT::FTPArchive::Release::Label=zhento-Software-Source" \
+    -o "APT::FTPArchive::Release::Origin=$repo_origin" \
+    -o "APT::FTPArchive::Release::Label=$repo_label" \
     -o "APT::FTPArchive::Release::Suite=$suite" \
     -o "APT::FTPArchive::Release::Codename=$suite" \
     -o "APT::FTPArchive::Release::Architectures=$arch" \
     -o "APT::FTPArchive::Release::Components=$component" \
-    -o "APT::FTPArchive::Release::Description=zhento-Software-Source packages" \
+    -o "APT::FTPArchive::Release::Description=$repo_description" \
     release "dists/$suite" > "$tmp_dir/Release"
 )
 cp "$tmp_dir/Release" "$dists_dir/Release"
@@ -96,6 +113,6 @@ gpg --batch --yes --dearmor --output "$publish_root/apt-key.gpg" "$publish_root/
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 echo "Generating browsable directory indexes" >&2
 "$script_dir/generate-index.sh" "$publish_root" \
-  "kzhento-Software-Source · Generated $(date -u '+%Y-%m-%d %H:%M UTC')"
+  "$repo_label · Generated $(date -u '+%Y-%m-%d %H:%M UTC')"
 
 echo "Repository staged at $publish_root" >&2
