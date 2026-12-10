@@ -125,6 +125,33 @@ sudo apt update
 
 The repository signing key fingerprint is `36A6C7EDED83B296BBBC34F874F53477AD7D8AE5`.
 
+The repository identifies itself as `Origin: KzhenTo` and
+`Label: kzhento-Software-Source`. `apt policy` prints them as
+`release o=KzhenTo,l=kzhento-Software-Source`, which is what tells two apt
+repositories apart in a sources list.
+
+### Updating a repository published under the old name
+
+Early builds of this repository shipped the upstream identity
+(`Origin: ZIT Studio`, `Label: zhento-Software-Source`). apt compares those
+fields against the values it cached on the last `apt update` and refuses to
+update a repository that changed them, even though the signature is valid:
+
+```text
+E: 仓库'https://apt.kzhento.zitzhen.cn stable Release'将其'Label'值从'zhento-Software-Source'修改到了'kzhento-Software-Source'
+```
+
+If `sudo apt update` reports that after the switch, accept the new values once:
+
+```bash
+sudo apt update --allow-releaseinfo-change
+```
+
+Every later `apt update` works normally. Machines that never had the old lists
+(a fresh install, or a container) are unaffected. `Pin: release o=`/`l=` rules
+and unattended-upgrades `Origins-Pattern` entries that spell the old names must
+be updated to the new ones.
+
 ## Building only selected repositories
 
 The **Publish apt repository to R2** workflow has an optional `repositories`
@@ -247,6 +274,7 @@ The test suites that the **Script checks** workflow runs on every push:
 ./scripts/test-build-logs.sh              # log naming, staging and /log/ index
 ./scripts/test-log-release.sh             # log repository mirror and releases
 ./scripts/test-repository-filter.sh       # the repositories input and merge
+./scripts/test-release-metadata.sh        # Release Origin/Label/Description
 ./scripts/test-upstream-ref.sh            # #tag=/#latest-tag/#branch= pins
 ```
 

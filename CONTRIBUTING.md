@@ -214,9 +214,39 @@ ref (empty for the default branch):
 
 The **Script checks** workflow runs that for every `Software.list` entry with its
 own ref, along with `bash -n` over every script and every workflow `run:` block,
-the test suites above and `scripts/test-upstream-ref.sh`, and a check that the
-workflows only reference real `github.*` context fields. A mistake here therefore
-fails the pull request instead of the next publish.
+the test suites above, `scripts/test-release-metadata.sh` and
+`scripts/test-upstream-ref.sh`, and a check that the workflows only reference real
+`github.*` context fields. A mistake here therefore fails the pull request
+instead of the next publish.
+
+### The repository identity in the Release metadata
+
+`scripts/publish-repo.sh` sets `Origin`, `Label` and `Description` from one place
+(`repo_origin`, `repo_label`, `repo_description`) and publishes them as
+`Origin: KzhenTo` and `Label: kzhento-Software-Source`. These are not cosmetic:
+apt shows them as `o=`/`l=` in `apt policy`, so they are how a user recognizes
+which repository a package came from, and apt compares them with the values
+cached on the previous `apt update`.
+
+They were inherited from the upstream project and stayed `Origin: ZIT Studio`,
+`Label: zhento-Software-Source` after the fork; nobody noticed because the
+signature still verified. Changing them now is a client-visible migration:
+`apt update` fails with
+
+```text
+E: 仓库'... stable Release'将其'Label'值从'zhento-Software-Source'修改到了'kzhento-Software-Source'
+```
+
+(exit code 100) until the user runs `apt update --allow-releaseinfo-change`
+once. `Description` may be reworded freely — apt does not compare it — but keep
+it in step with the label so the published metadata never mixes two names. Before
+renaming `Origin` or `Label` again, plan the release note and update any
+`Pin: release o=`/`l=` rules and unattended-upgrades `Origins-Pattern` entries
+that name the old values.
+
+```bash
+./scripts/test-release-metadata.sh
+```
 
 The publish workflow also takes an optional `repositories` input: a
 comma-separated list of repository URLs that limits the run to those packages.
@@ -259,6 +289,9 @@ through the environment rather than being spliced into the script):
   configured for KzhenTo; changing the published fingerprint
   `36A6C7EDED83B296BBBC34F874F53477AD7D8AE5` requires discussion first, since
   clients rely on it.
+- The Release `Origin`/`Label` are equally client-visible. Renaming them is fine
+  only together with a migration note; see
+  [The repository identity in the Release metadata](#the-repository-identity-in-the-release-metadata).
 - Never include secrets in code, logs, or pull requests. R2 credentials, the GPG
   private key, and its passphrase belong exclusively in the repository's GitHub
   Actions secrets.
