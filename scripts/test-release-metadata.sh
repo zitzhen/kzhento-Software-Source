@@ -6,7 +6,7 @@
 # values it cached on the last `apt update`. A stale value inherited from the
 # upstream project is invisible until somebody reads the published InRelease;
 # worse, changing it later breaks every existing client with
-# "E: 仓库 ... 将其'Label'值从...修改到了..." until they run
+# "E: Repository ... changed its 'Label' value from ... to ..." until they run
 # `apt update --allow-releaseinfo-change` once. Both halves are pinned here:
 # the fields carry the KzhenTo identity, and publishing a Release is the only
 # place that decides them.

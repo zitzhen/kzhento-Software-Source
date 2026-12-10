@@ -138,7 +138,8 @@ fields against the values it cached on the last `apt update` and refuses to
 update a repository that changed them, even though the signature is valid:
 
 ```text
-E: 仓库'https://apt.kzhento.zitzhen.cn stable Release'将其'Label'值从'zhento-Software-Source'修改到了'kzhento-Software-Source'
+E: Repository 'https://apt.kzhento.zitzhen.cn stable Release' changed its 'Origin' value from 'ZIT Studio' to 'KzhenTo'
+E: Repository 'https://apt.kzhento.zitzhen.cn stable Release' changed its 'Label' value from 'zhento-Software-Source' to 'kzhento-Software-Source'
 ```
 
 If `sudo apt update` reports that after the switch, accept the new values once:

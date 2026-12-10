@@ -234,7 +234,8 @@ signature still verified. Changing them now is a client-visible migration:
 `apt update` fails with
 
 ```text
-E: 仓库'... stable Release'将其'Label'值从'zhento-Software-Source'修改到了'kzhento-Software-Source'
+E: Repository '... stable Release' changed its 'Origin' value from 'ZIT Studio' to 'KzhenTo'
+E: Repository '... stable Release' changed its 'Label' value from 'zhento-Software-Source' to 'kzhento-Software-Source'
 ```
 
 (exit code 100) until the user runs `apt update --allow-releaseinfo-change`
