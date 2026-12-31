@@ -95,7 +95,7 @@ sed -n '/apt-ftparchive \\/,/release "dists\/\$suite"/p' "$script" \
   # The variables the block expects in publish-repo.sh; tmp_dir is where the
   # script itself would write the Release before copying it into dists/.
   suite=stable
-  arch=amd64
+  architectures_field=amd64
   component=main
   tmp_dir="$tmp"
   # shellcheck disable=SC1090
